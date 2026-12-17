@@ -67,6 +67,11 @@ def parse_plan(body) -> list[Step]:
 app = Flask(__name__, static_folder="public", static_url_path="")
 
 
+@app.get("/")
+def index():
+    return app.send_static_file("index.html")
+
+
 @app.post("/api/validate")
 def validate_plan():
     try:
@@ -77,4 +82,4 @@ def validate_plan():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=True, port=5050)

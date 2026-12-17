@@ -38,13 +38,55 @@
     .note { color: #666; }
     textarea { width: 100%; height: 15rem; margin-top: 1rem; font: 13px/1.4 ui-monospace, monospace; box-sizing: border-box; }
     button { font: inherit; padding: 0.3rem 0.9rem; margin-top: 0.5rem; cursor: pointer; }
+    .topbar { margin-bottom: 0.5rem; }
+    nav { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+    nav a, nav button { font: inherit; font-size: 0.9rem; margin: 0; padding: 0.3rem 0.9rem; border: 1px solid #ddd; border-radius: 999px; background: #fff; color: #222; text-decoration: none; cursor: pointer; }
+    nav a:hover, nav button:hover { border-color: #aaa; }
+    dialog { border: 1px solid #e5e5e5; border-radius: 14px; padding: 1.5rem 2rem; max-width: 40rem; color: #222; }
+    dialog::backdrop { background: rgba(0, 0, 0, 0.35); }
+    dialog h2 { margin: 1rem 0 0.25rem; }
+    dialog h2:first-child { margin-top: 0; }
+    dialog p, dialog ul { margin: 0.25rem 0; }
   </style>
 </head>
 <body>
-  <h1>Plan validator</h1>
+  <header class="topbar">
+    <h1>Plan validator</h1>
+    <nav>
+      <button onclick="document.getElementById('about').showModal()">So, what is this?</button>
+      <a href="https://heyimhelen.com" target="_blank" rel="noopener">Helen's Portfolio Site</a>
+      <a href="https://github.com/HelenHighwater1/multiply-labs-should-hire-helen#hello-multiply-labs-team" target="_blank" rel="noopener">See the Github Repo</a>
+    </nav>
+  </header>
   <p class="intro">Each plan below is checked by a small Python validator at <code>/api/validate</code> and drawn as a timeline. A plan is rejected when a step starts before the step it depends on has finished, starts more than <code>max_gap</code> minutes after it, or uses a resource another step is already using.</p>
 
+  <dialog id="about">
+    <h2>Hello, Multiply Labs Team!</h2>
+    <p>Earlier today, I applied for the SWE Planning role - I am really interested in this role and your company's mission, so I wanted to supplement my applicaation with a quick demo for you.  This is a super basic plan-validating demo.  I know its an oversimplification of the role, but my goal is to show you that I am high agency, can build quickly, and am really excited about this opportunity.</p>
+
+    <h2>Why I think Multiply Labs is cool</h2>
+    <p>Well, you combine biotech, robotics, and software development.  That is a really awesome, fun, challenging space to work in. If I got this job, I know I would be engageed in my work every day, which is a big part of what I want in my next job.</p>
+    <p>Also, your mission is amazing.  As someone who has lost close family to really terrible diseases, I can't tell you how much it would mean to me to be able to accellerate therapies and treatments that might save others from the same pain.</p>
+    <p>Finally, I did some digging and it sounds like you have a great culture - not to mention the employees page of your linkedin actually seems diverse and not just a bunch of white, bearded guys in plaid.  (said a little with love, cause my husband is one of those guys, but like - you all are a breath of fresh air lol)</p>
+
+    <h2>What this does</h2>
+    <p>Checks a robot schedule for timing errors and resource collisions:</p>
+    <ul>
+      <li>a step starts before the step it runs <code>after</code> has finished</li>
+      <li>a step starts more than <code>max_gap</code> minutes after that step finished</li>
+      <li>two steps use the same resource at the same time</li>
+    </ul>
+
+    <form method="dialog"><button>Close</button></form>
+  </dialog>
+
   <div id="root"></div>
+
+  <script>
+    // Close the modal when the dark backdrop behind it is clicked.
+    const about = document.getElementById("about");
+    about.addEventListener("click", e => { if (e.target === about) about.close(); });
+  </script>
 
   <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
   <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>

@@ -11,7 +11,7 @@ Also, your mission is amazing.  As someone who has lost close family to really t
 Finally, I did some digging and it sounds like you have a great culture - not to mention the employees page of your linkedin actually seems diverse and not just a bunch of white, bearded guys in plaid.  (said a little with love, cause my husband is one of those guys, but like - you all are a breath of fresh air lol)
 
 
-## What this does
+## What this does 
 
 Checks a robot schedule for timing errors and resource collisions:
 
@@ -21,16 +21,16 @@ Checks a robot schedule for timing errors and resource collisions:
 
 ## Run locally
 
-Requires Python 3 and the [Vercel CLI](https://vercel.com/docs/cli) (`npm i -g vercel`).
+Requires Python 3.
 
 ```bash
 python3 -m venv .venv          # one-time setup
 source .venv/bin/activate
 pip install -r requirements.txt
-vercel dev
+python app.py
 ```
 
-Then open the URL it prints (usually http://localhost:3000).
+Then open http://localhost:5050.
 
 ## Deploy
 
