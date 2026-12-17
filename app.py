@@ -64,7 +64,7 @@ def parse_plan(body) -> list[Step]:
     return plan
 
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder="public", static_url_path="")
 
 
 @app.post("/api/validate")
@@ -74,3 +74,7 @@ def validate_plan():
     except ValueError as e:
         return jsonify(error=str(e)), 400
     return jsonify(errors=validate(plan))
+
+
+if __name__ == "__main__":
+    app.run(debug=True)

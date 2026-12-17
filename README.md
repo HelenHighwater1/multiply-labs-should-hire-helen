@@ -21,7 +21,28 @@ Checks a robot schedule for timing errors and resource collisions:
 
 ## Run locally
 
+Requires Python 3 and the [Vercel CLI](https://vercel.com/docs/cli) (`npm i -g vercel`).
 
+```bash
+python3 -m venv .venv          # one-time setup
+source .venv/bin/activate
+pip install -r requirements.txt
+vercel dev
+```
+
+Then open the URL it prints (usually http://localhost:3000).
+
+## Deploy
+
+```bash
+vercel deploy --prod
+```
+
+## How it's organized
+
+- `app.py` — the Flask API (`POST /api/validate`) and the plan validation logic
+- `public/index.html` — page structure and all the styling
+- `public/app.jsx` — the React front end: example plans, timeline charts, and a "try your own" editor
 
 ## API
 
