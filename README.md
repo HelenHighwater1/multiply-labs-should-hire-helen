@@ -1,6 +1,6 @@
 # Hello, Multiply Labs Team!
 
-Earlier today, I applied for the SWE Planning role - I am really interested in this role and your company's mission, so I wanted to supplement my applicaation with a quick demo for you.  This is a super basic plan-validating demo - I wrote the main validation logic in python, and then vibe coded a front end to get it up quickly.  I know its an oversimplification of the role, but my goal is to show you that I am high agency, can build quickly, can actually code but also can use AI efficiently and effectively.  
+Earlier today, I applied for the SWE Planning role - I am really interested in this role and your company's mission, so I wanted to supplement my applicaation with a quick demo for you.  This is a super basic plan-validating demo.  I know its an oversimplification of the role, but my goal is to show you that I am high agency, can build quickly, and am really excited about this opportunity.  
 
 ## Why I think Multiply Labs is cool: 
 
