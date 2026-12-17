@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plan validator</title>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; color: #222; background: #fafafa; }
+    h1 { font-weight: 600; margin-bottom: 0.25rem; }
+    .intro { color: #555; margin-bottom: 2rem; }
+    .card { background: #fff; border: 1px solid #e5e5e5; border-radius: 14px; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    h2 { font-size: 1.1rem; font-weight: 500; margin: 0; }
+    .badge { padding: 0.1rem 0.75rem; border-radius: 999px; font-size: 0.9rem; }
+    .ok { background: #e1f4e5; color: #17643a; border-color: #b9e0c3; }
+    .bad { background: #fde7e7; color: #b42318; border-color: #f3bcbc; }
+    .warn { background: #fff4dc; color: #8a5a00; border-color: #f3dca6; }
+    .chart { margin: 1.25rem 0 1rem; }
+    .axis, .row { display: flex; }
+    .axis { height: 1.5rem; }
+    .label { width: 6rem; flex: none; align-self: center; font-family: ui-monospace, monospace; color: #555; }
+    .track { position: relative; flex: 1; }
+    .row .track {
+      height: 2.6rem;
+      border-bottom: 1px solid #eee;
+      background: linear-gradient(to right, #eee 1px, transparent 1px) 0 0 / calc(100% / var(--hours)) 100%;
+    }
+    .tick { position: absolute; transform: translateX(-50%); font-size: 0.8rem; color: #888; }
+    .bar {
+      position: absolute; top: 0.4rem; bottom: 0.4rem; box-sizing: border-box;
+      border-width: 1px; border-style: solid; border-radius: 4px; padding: 0 0.25rem;
+      font-size: 0.85rem; line-height: 1.7rem; white-space: nowrap; overflow: hidden;
+    }
+    .bar.gap { background: none; border-style: dashed; text-align: center; color: #b42318; border-color: #f3bcbc; }
+    .fault { position: absolute; top: 0; bottom: -1px; border-left: 2px dashed #666; }
+    .card p { margin: 0.25rem 0 0; }
+    .error { color: #b42318; }
+    .note { color: #666; }
+    textarea { width: 100%; height: 15rem; margin-top: 1rem; font: 13px/1.4 ui-monospace, monospace; box-sizing: border-box; }
+    button { font: inherit; padding: 0.3rem 0.9rem; margin-top: 0.5rem; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Plan validator</h1>
+  <p class="intro">Each plan below is checked by a small Python validator at <code>/api/validate</code> and drawn as a timeline. A plan is rejected when a step starts before the step it depends on has finished, starts more than <code>max_gap</code> minutes after it, or uses a resource another step is already using.</p>
+
+  <div id="root"></div>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
+  <script type="text/babel" src="app.jsx"></script>
+</body>
+</html>
