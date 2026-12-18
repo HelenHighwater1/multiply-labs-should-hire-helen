@@ -148,12 +148,47 @@ function ExampleCard({ number, example }) {
   );
 }
 
+const scenarios = [
+  {
+    title: "Resource collision",
+    steps: [
+      { name: "thaw", resource: "arm_1", start: 0, end: 60 },
+      { name: "mix", resource: "arm_1", start: 30, end: 90 }
+    ]
+  },
+  {
+    title: "Too big a gap",
+    steps: [
+      { name: "thaw", resource: "arm_1", start: 0, end: 30 },
+      { name: "activate", resource: "arm_2", start: 200, end: 260, after: "thaw", max_gap: 15 }
+    ]
+  },
+  {
+    title: "Starts too early",
+    steps: [
+      { name: "thaw", resource: "arm_1", start: 0, end: 60 },
+      { name: "activate", resource: "arm_2", start: 30, end: 90, after: "thaw" }
+    ]
+  }
+];
+
 function TryYourOwn() {
   const [text, setText] = useState(JSON.stringify({ steps: examples[1].steps }, null, 2));
   const [result, setResult] = useState(null);
 
+  const load = steps => {
+    setText(JSON.stringify({ steps }, null, 2));
+    setResult(null);
+  };
+
   return (
     <PlanCard title="Try your own plan" result={result}>
+      <p className="note">Want to watch a plan get rejected? The buttons below load the three classic failures - or write your own JSON and hit Validate. The same validator checks whatever you throw at it.</p>
+      <div className="scenarios">
+        {scenarios.map(s => (
+          <button key={s.title} onClick={() => load(s.steps)}>{s.title}</button>
+        ))}
+      </div>
       <textarea value={text} onChange={e => setText(e.target.value)} spellCheck="false" />
       <button onClick={async () => setResult(await check(text))}>Validate</button>
     </PlanCard>

@@ -32,12 +32,6 @@ python app.py
 
 Then open http://localhost:5050.
 
-## Deploy
-
-```bash
-vercel deploy --prod
-```
-
 ## How it's organized
 
 - `app.py` — the Flask API (`POST /api/validate`) and the plan validation logic
